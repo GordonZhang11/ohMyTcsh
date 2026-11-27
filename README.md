@@ -68,7 +68,7 @@ set omtPrefix  = "~/.omt"  # Change as required.
 
 
 # Set the plugins and theme as required.
-set omtPlugins = ( aliases gitAliases gitStatus lsColor omtInfo prompt safeFileOperations )
+set omtPlugins = ( aliases gitAliases gitStatus lsColor omtInfo prompt safeFileOperations title )
 set omtTheme   = "default"
 
 source $omtPrefix/ohMyTcsh.tcsh
@@ -87,6 +87,35 @@ Or copy `sample.userInst.tcshrc` to `~/.tcshrc` as required.
 | `omtInfo`            | OMT Information                   |
 | `prompt`             | Prompt Display                    |
 | `safeFileOperations` | `rm` `mv` `cp` safer aliases      |
+| `title`              | Console title auto restoration    |
+
+## Console Title
+
+The `title` plugin keeps the console title in sync with the shell.
+
+Some programs (`vim`, `ssh`, `tmux`, ...) change the console title and do
+not restore it when they exit. The plugin embeds the title in `$prompt`,
+so OMT puts its own title back in front of every prompt, and the title is
+restored as soon as such a program quits.
+
+> The plugin works by prepending the escape sequence to `$prompt`, so it
+> must be listed **after** `prompt` in `omtPlugins`. For the same reason,
+> a custom `$prompt` has to be set before OMT is sourced.
+
+The default format is `[%~] %n@%m`, e.g. `[~/src/ohMyTcsh] gzhang@host`.
+Set `_omtTitleFormat` before sourcing OMT to change it:
+
+```shell
+# Directory only: ~/src/ohMyTcsh
+set _omtTitleFormat = "%~"
+
+# Directory, then user and host: ~/src/ohMyTcsh - gzhang@host
+set _omtTitleFormat = "%~ - %n@%m"
+```
+
+The format is expanded by Tcsh exactly like a prompt, so the usual prompt
+escapes work, e.g. `%n` (user), `%m` (short host), `%M` (full host),
+`%~` (directory), `%c` (directory basename) and `%%` (a literal `%`).
 
 ## Note on Tcsh Scripting
 

@@ -13,7 +13,7 @@ set omtPrefix  = "/usr/local/share/ohmytcsh"
 
 
 # Set the plugins and theme as required.
-set omtPlugins = ( aliases gitAliases gitStatus lsColor omtInfo prompt safeFileOperations )
+set omtPlugins = ( aliases gitAliases gitStatus lsColor omtInfo prompt safeFileOperations title )
 set omtTheme   = "default"
 
 source $omtPrefix/ohMyTcsh.tcsh
